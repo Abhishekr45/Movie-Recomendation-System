@@ -1,222 +1,329 @@
-# Movie Recommendation System
+# 🎬 Movie Recommendation System
 
-## 1. Project Title
+An intelligent machine learning-based movie recommendation engine that suggests movies based on content similarity using TF-IDF and TMDB API integration.
 
-**Movie Recommendation System**
+## 📋 About the Project
 
-A Streamlit and FastAPI application that helps users discover movies, view TMDB information, and receive similar-movie recommendations using a local TF-IDF model.
+This project is a **content-based movie recommendation system** that leverages machine learning algorithms to provide personalized movie suggestions.
 
-## 2. Description
+**What it does:**
 
-This project combines a local machine learning recommendation engine with The Movie Database (TMDB) API. Users can browse trending and popular movies, search by keyword, open movie details, and view recommendations based on both movie similarity and genre.
+- Searches and retrieves movie information from The Movie Database (TMDB) API
+- Analyzes movie metadata (plots, genres, cast, etc.) using TF-IDF vectorization
+- Recommends similar movies based on cosine similarity
+- Provides genre-based recommendations
+- Displays rich movie details with posters, ratings, and overviews
 
-The local recommendation engine uses TF-IDF features and cosine similarity from the movie metadata dataset. TMDB supplies current movie details, posters, ratings, release dates, and genre-based discovery results.
+**What problem it solves:**
 
-## 3. Features
+- Movie discovery is challenging with millions of titles available
+- Users often struggle to find movies matching their preferences
+- Manual browsing is time-consuming and inefficient
+- This system automates personalized recommendations based on movie content
 
-- Browse trending, popular, top-rated, upcoming, and now-playing movies.
-- Search TMDB movies by keyword.
-- Display movie posters, release dates, ratings, genres, overview, and backdrops.
-- Select a movie from search suggestions or result cards.
-- Generate local TF-IDF recommendations from the movie metadata dataset.
-- Generate genre-based recommendations from TMDB.
-- Combine movie details, TF-IDF recommendations, and genre recommendations on one details page.
-- FastAPI validation with Pydantic response models.
-- CORS support for local Streamlit-to-FastAPI communication.
-- Configurable API URL for local development and deployment.
-- Automatically generated FastAPI documentation through Swagger UI.
+**Why it was built:**
 
-## 5. Technologies Used
+- To demonstrate practical ML application in recommendation systems
+- To provide a user-friendly interface for movie discovery
+- To integrate real-world APIs with machine learning algorithms
+- To showcase full-stack development with Python, FastAPI, and Streamlit
 
-- **Python**: Application and machine learning language.
-- **Streamlit**: Interactive frontend interface.
-- **FastAPI**: Backend REST API.
-- **Uvicorn**: ASGI server for FastAPI.
-- **Requests**: HTTP calls from Streamlit to the backend.
-- **HTTPX**: Asynchronous calls from FastAPI to TMDB.
-- **Pandas**: Dataset loading and tabular data processing.
-- **NumPy**: Numerical operations and similarity ranking.
-- **SciPy**: Sparse TF-IDF matrix support.
-- **Scikit-learn**: TF-IDF and cosine-similarity model artifacts.
-- **python-dotenv**: Loading environment variables from `.env`.
-- **TMDB API**: Movie search, details, images, and genre discovery.
-- **Jupyter Notebook**: Data exploration and model preparation.
+## ✨ Features
 
-## 6. Project Structure
+- 🔍 **Smart Movie Search** - Find movies by title or description
+- 💡 **Content-Based Recommendations** - Get suggestions using TF-IDF similarity analysis
+- 🎭 **Genre-Based Filtering** - Discover movies within specific genres
+- 🎞️ **Rich Movie Details** - View posters, ratings, release dates, and plot overviews
+- ⚡ **Fast API Backend** - RESTful API with async support for high performance
+- 🎨 **Modern Web Interface** - Clean, responsive Streamlit frontend
+- 📊 **Real-Time Data** - Integrated with TMDB API for current movie database
+- 🚀 **Production Ready** - Deployed on Render with CORS support
+
+## 🛠️ Technologies Used
+
+| Technology               | Purpose                                          |
+| ------------------------ | ------------------------------------------------ |
+| **Python 3.11.9**        | Core programming language                        |
+| **FastAPI**              | Backend REST API framework                       |
+| **Streamlit**            | Frontend web application                         |
+| **scikit-learn**         | TF-IDF vectorization and similarity calculations |
+| **pandas**               | Data manipulation and analysis                   |
+| **numpy**                | Numerical computations                           |
+| **httpx**                | Async HTTP client                                |
+| **TMDB API**             | Movie database and metadata                      |
+| **Uvicorn**              | ASGI server for FastAPI                          |
+| **Seaborn & Matplotlib** | Data visualization                               |
+| **NLTK**                 | Natural language processing                      |
+
+## 📂 Project Structure
 
 ```text
-movie-rec-main/
-|
-|-- app.py                    # Streamlit frontend
-|-- main.py                   # FastAPI backend and recommendation routes
-|-- movies_metadata.csv       # Movie metadata dataset
-|-- movies.ipynb              # Data exploration and model preparation notebook
-|-- df.pkl                    # Serialized movie DataFrame
-|-- indices.pkl               # Serialized title-to-index mapping
-|-- tfidf.pkl                 # Serialized TF-IDF vectorizer
-|-- tfidf_matrix.pkl          # Serialized sparse TF-IDF matrix
-|-- requirements.txt          # Python dependencies
-|-- runtime.txt               # Python runtime version for deployment
-|-- .env                     # Local secrets; do not commit
-|-- .gitignore                # Ignored files and secrets
-|-- README.md                 # Project documentation
+Movie/
+│
+├── main.py                 # FastAPI backend application
+├── app.py                  # Streamlit frontend application
+├── Movie.ipynb            # Jupyter notebook for data analysis
+│
+├── df.pkl                 # Pickled movie dataframe
+├── indices.pkl            # Movie indices for lookup
+├── tfidf_matrix.pkl       # TF-IDF matrix for similarity
+├── tfidf.pkl              # TF-IDF vectorizer object
+│
+├── movies_metadata.csv    # Movie dataset
+├── requirements.txt       # Python dependencies
+├── runtime.txt            # Python version specification
+│
+├── .env                   # Environment variables (not in repo)
+├── .gitignore            # Git ignore file
+└── README.md             # This file
 ```
 
-## 7. Installation
+## ⚙️ Installation
 
 ### Prerequisites
 
-- Python 3.11 or a compatible Python version.
-- `pip`.
-- A TMDB account and API key.
+- Python 3.11.9 or higher
+- pip (Python package manager)
+- TMDB API key (free from [https://www.themoviedb.org/settings/api](https://www.themoviedb.org/settings/api))
 
-### Setup
+### Steps
 
-1. Clone the repository:
+1. **Clone the repository**
+
+   ```bash
+   git clone <repository-url>
+   cd Movie
+   ```
+
+2. **Create a virtual environment**
+
+   ```bash
+   # Windows
+   python -m venv .venv
+   .venv\Scripts\activate
+
+   # macOS/Linux
+   python -m venv .venv
+   source .venv/bin/activate
+   ```
+
+3. **Install dependencies**
+
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+4. **Set up environment variables**
+
+   ```bash
+   # Create a .env file in the root directory
+   echo TMDB_API_KEY=your_api_key_here > .env
+   ```
+
+   - Get your API key from [TMDB API Settings](https://www.themoviedb.org/settings/api)
+
+5. **Run data preprocessing (if needed)**
+   - Open `Movie.ipynb` in Jupyter and execute cells to generate pickle files
+
+## 🚀 How to Run
+
+### Run the Backend API
 
 ```bash
-git clone https://github.com/Abhishekr45/Movie-Recomendation-System.git
-cd Movie-Recomendation-System
+# Activate virtual environment first
+python -m uvicorn main:app --reload
 ```
 
-2. Create and activate a virtual environment.
+- API will be available at `http://127.0.0.1:8000`
+- API documentation at `http://127.0.0.1:8000/docs`
 
-Windows PowerShell:
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-```
-
-macOS or Linux:
+### Run the Frontend Application
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
-```
-
-3. Install dependencies:
-
-```bash
-python -m pip install -r requirements.txt
-```
-
-4. Create a `.env` file in the project root and add the TMDB key described below.
-
-5. Start the backend in one terminal:
-
-```bash
-uvicorn main:app --reload --port 8000
-```
-
-6. Start the frontend in a second terminal:
-
-```bash
+# In a new terminal, with virtual environment activated
 streamlit run app.py
 ```
 
-Open `http://localhost:8501` in a browser. Confirm the backend is running by opening `http://localhost:8000/health`.
+- Streamlit app will open at `http://localhost:8501`
 
-## 8. Environment Variables
+### Both Services Running
 
-Create a file named `.env` in the project root:
+- Backend: `http://127.0.0.1:8000` (FastAPI)
+- Frontend: `http://localhost:8501` (Streamlit)
+- Production: `https://movie-recommendation-p5sh.onrender.com/`
+
+## 📊 Project Architecture
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│                    Streamlit Frontend (app.py)              │
+│  ├─ Movie Search Interface                                  │
+│  ├─ Movie Details Display                                   │
+│  └─ Recommendation Results                                  │
+└──────────────────────────┬──────────────────────────────────┘
+                           │ HTTP Requests
+                           ▼
+┌─────────────────────────────────────────────────────────────┐
+│                   FastAPI Backend (main.py)                 │
+│  ├─ /search - Movie search endpoint                         │
+│  ├─ /recommendations - Get similar movies                   │
+│  ├─ /genres - Genre-based recommendations                   │
+│  └─ /details - Movie details from TMDB                      │
+└──────────────────┬──────────────────────────────────────────┘
+                   │ API Calls
+                   ▼
+┌─────────────────────────────────────────────────────────────┐
+│                      ML Engine                              │
+│  ├─ TF-IDF Vectorizer (tfidf.pkl)                          │
+│  ├─ Movie Metadata DataFrame (df.pkl)                       │
+│  ├─ Movie Indices Mapping (indices.pkl)                     │
+│  └─ Cosine Similarity Matrix (tfidf_matrix.pkl)            │
+└──────────────────┬──────────────────────────────────────────┘
+                   │
+                   ▼
+┌─────────────────────────────────────────────────────────────┐
+│                      Data Sources                           │
+│  ├─ TMDB API - Real-time movie metadata                     │
+│  └─ movies_metadata.csv - Training dataset                  │
+└─────────────────────────────────────────────────────────────┘
+```
+
+### Workflow
+
+1. **User Input** → User searches for a movie in Streamlit frontend
+2. **Search Query** → Streamlit sends search request to FastAPI backend
+3. **TMDB Lookup** → FastAPI queries TMDB API for movie details
+4. **ML Processing** → Backend loads TF-IDF model and calculates similarity scores
+5. **Recommendations** → System generates list of similar movies using cosine similarity
+6. **Display Results** → Streamlit renders recommendations with movie posters and details
+
+### Key Algorithms
+
+- **TF-IDF (Term Frequency-Inverse Document Frequency)**: Converts movie metadata into numerical vectors
+- **Cosine Similarity**: Measures similarity between movie vectors (0 to 1 scale)
+- **Content-Based Filtering**: Recommends movies similar to the one selected by the user
+
+## 📈 Model Details
+
+| Component             | Description                                        |
+| --------------------- | -------------------------------------------------- |
+| TF-IDF Vectorizer     | Converts movie plots and metadata into vectors     |
+| Similarity Score      | Cosine similarity between movie vectors (0-1)      |
+| Top-K Recommendations | Returns top 10-20 similar movies                   |
+| Feature Engineering   | Uses title, genres, overview, and cast information |
+
+## 🔧 Configuration
+
+### Environment Variables (.env)
 
 ```env
-TMDB_API_KEY=your_tmdb_api_key_here
+TMDB_API_KEY=your_api_key_here
 ```
 
-The key is available from the TMDB account settings under **API**. Use the **API Key (v3 auth)** value.
+### API Configuration (main.py)
 
-Optional frontend configuration:
+- FastAPI title: "Movie Recommender API"
+- Version: "1.0"
+- CORS enabled for cross-origin requests
+- Async HTTP client with 20-second timeout
 
-```env
-MOVIE_API_BASE=http://127.0.0.1:8000
+## 📝 API Endpoints
+
+### Search Movie
+
+```
+GET /search?query=inception
 ```
 
-For a deployed Streamlit frontend, set `MOVIE_API_BASE` to the deployed FastAPI URL, for example:
+Response: Movie details + TF-IDF recommendations + Genre recommendations
 
-```env
-MOVIE_API_BASE=https://movie-rec-466x.onrender.com
+### Get Movie Details And API / Routes
+
+Method Route Purpose
+GET /health Returns backend health status.
+GET /home Returns a TMDB home feed. Query parameters: category, limit.
+GET /tmdb/search Returns raw TMDB keyword search results. Query parameters: query, page.
+GET /movie/id/{tmdb_id} Returns details for one TMDB movie.
+GET /recommend/genre Returns recommendations based on a movie's first TMDB genre. Query parameters: tmdb_id, limit.
+GET /recommend/tfidf Returns local TF-IDF recommendations. Query parameters: title, top_n.
+GET /movie/search Returns movie details plus TF-IDF and genre recommendations. Query parameters: query, tfidf_top_n, genre_limit.
+Interactive API documentation is available at http://localhost:8000/docs while the backend is running
+
+### Get Recommendations
+
+```
+GET /recommendations?movie_id=123
 ```
 
-Never commit `.env` or publish the TMDB key. If a key is exposed, revoke it and create a replacement in TMDB.
+Response: List of similar movies with similarity scores
 
-## 9. How It Works
+## 🚢 Deployment
 
-1. Streamlit starts from `app.py` and sends HTTP requests to the FastAPI backend.
-2. FastAPI loads `df.pkl`, `indices.pkl`, `tfidf_matrix.pkl`, and `tfidf.pkl` during application startup.
-3. Home-feed and search requests call the TMDB API using `TMDB_API_KEY`.
-4. When a user selects a movie, the backend retrieves its TMDB details.
-5. The local title index finds the selected movie in the metadata dataset.
-6. The TF-IDF matrix calculates cosine similarity between the selected movie and other movies.
-7. The backend returns similar titles and enriches them with TMDB posters where available.
-8. The backend also uses the selected movie's first genre to request additional recommendations from TMDB.
-9. Streamlit renders the results as poster grids and movie detail sections.
+This project is deployed on **Render**:
 
-## 10. API / Routes
+- **Production URL**: https://movie-recommendation-p5sh.onrender.com/
+- **Runtime**: Python 3.11.9
+- **Build Command**: `pip install -r requirements.txt`
+- **Start Command**: `uvicorn main:app --host 0.0.0.0`
 
-| Method | Route                 | Purpose                                                                                                               |
-| ------ | --------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| `GET`  | `/health`             | Returns backend health status.                                                                                        |
-| `GET`  | `/home`               | Returns a TMDB home feed. Query parameters: `category`, `limit`.                                                      |
-| `GET`  | `/tmdb/search`        | Returns raw TMDB keyword search results. Query parameters: `query`, `page`.                                           |
-| `GET`  | `/movie/id/{tmdb_id}` | Returns details for one TMDB movie.                                                                                   |
-| `GET`  | `/recommend/genre`    | Returns recommendations based on a movie's first TMDB genre. Query parameters: `tmdb_id`, `limit`.                    |
-| `GET`  | `/recommend/tfidf`    | Returns local TF-IDF recommendations. Query parameters: `title`, `top_n`.                                             |
-| `GET`  | `/movie/search`       | Returns movie details plus TF-IDF and genre recommendations. Query parameters: `query`, `tfidf_top_n`, `genre_limit`. |
+### Deploy Your Own
 
-Interactive API documentation is available at `http://localhost:8000/docs` while the backend is running.
+1. Push code to GitHub
+2. Connect Render to your GitHub repository
+3. Set TMDB_API_KEY environment variable in Render settings
+4. Deploy!
 
-Example requests:
+## 📚 Data
 
-```text
-http://localhost:8000/health
-http://localhost:8000/home?category=popular&limit=24
-http://localhost:8000/tmdb/search?query=batman
-http://localhost:8000/recommend/tfidf?title=Toy%20Story&top_n=10
+- **Dataset**: movies_metadata.csv (TMDB dataset)
+- **Size**: Thousands of movies with metadata
+- **Features**: Title, genres, overview, cast, release date, ratings
+- **Preprocessing**: Cleaning, vectorization, and model training (see Movie.ipynb)
+
+## 🎯 Usage Examples
+
+### Example 1: Find Similar Movies
+
+1. Open Streamlit app
+2. Search for "Inception"
+3. View movie details and recommendations
+4. Explore similar sci-fi movies
+
+### Example 2: Genre Exploration
+
+1. Select a movie
+2. View genre-based recommendations
+3. Discover movies in the same genre
+
+### Example 3: API Integration
+
+```python
+import requests
+
+response = requests.get(
+    "http://127.0.0.1:8000/search",
+    params={"query": "Avatar"}
+)
+recommendations = response.json()["tfidf_recommendations"]
 ```
 
-## 11. Challenges & Solutions
+## 🔍 Troubleshooting
 
-### Pickle and NumPy compatibility
+| Issue                  | Solution                                                   |
+| ---------------------- | ---------------------------------------------------------- |
+| TMDB_API_KEY missing   | Create `.env` file and add your TMDB API key               |
+| Pickle files not found | Run `Movie.ipynb` to generate model files                  |
+| CORS errors            | Backend CORS middleware is configured for all origins      |
+| Slow recommendations   | Check pickle file sizes; consider optimizing TF-IDF matrix |
 
-The serialized files were created with a NumPy version that uses the `numpy._core` module path. Loading them with an older NumPy version can produce `ModuleNotFoundError: No module named 'numpy._core.numeric'`.
+## 🤝 Contributing
 
-**Solution:** install the versions declared in `requirements.txt`, especially NumPy, SciPy, and scikit-learn. Use a clean virtual environment when possible.
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit changes (`git commit -m 'Add AmazingFeature'`)
+4. Push to branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
 
-### Remote API timeout
+### Live Demo
 
-A deployed Render service may take time to wake up or may respond slowly while calling TMDB. This can cause Streamlit requests to time out.
-
-**Solution:** local development now defaults to `http://127.0.0.1:8000`. Deployment can override this with `MOVIE_API_BASE`.
-
-### Working-directory-dependent configuration
-
-Starting Uvicorn from a different directory can prevent dotenv configuration from being found.
-
-**Solution:** both applications load `.env` relative to their own source file.
-
-### Missing local dataset titles
-
-A TMDB title may not exactly match a title in the local dataset.
-
-**Solution:** the backend normalizes titles and includes fallback handling so TMDB details can still be returned even when local TF-IDF recommendations are unavailable.
-
-### External API dependency
-
-Home feeds, search, and movie details depend on TMDB availability and a valid API key.
-
-**Solution:** the backend reports HTTP errors clearly, while local TF-IDF recommendations remain available for titles found in the serialized dataset.
-
-## 12. Results / Outcomes
-
-- A complete two-tier movie recommendation application was created with a Streamlit frontend and FastAPI backend.
-- The application supports both live TMDB discovery and local machine learning recommendations.
-- The TF-IDF artifacts allow recommendations to be generated without retraining the model at runtime.
-- The backend exposes documented REST endpoints with validation and health checking.
-- The frontend is configured for reliable local development and can be pointed to a deployed backend through an environment variable.
-- The project is ready for local demonstration and can be extended with authentication, caching, filtering, recommendation evaluation metrics, and automated tests.
-
-## License and Data Attribution
-
-This project uses movie data and images provided through TMDB. Review the [TMDB terms of use](https://www.themoviedb.org/terms-of-use) and attribution requirements before public deployment.
+https://movie-recomendation-system-fiwzlfxrcrpbrarmabgjqp.streamlit.app/
